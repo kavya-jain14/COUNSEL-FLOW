@@ -4,6 +4,7 @@ import {
   useContext,
   useMemo,
   useReducer,
+  useEffect,
   type Dispatch,
   type ReactNode,
 } from 'react'
@@ -21,11 +22,9 @@ import type {
   Step,
 } from '../types'
 import { renumber } from '../mock/strategy'
-import * as api from '../mock/api'
+import * as api from '../api/client'
 import { AUTHORITIES, DEFAULT_AUTHORITY, type AuthorityId } from '../data/authorities'
 import { improvementsOver, labelFor, type RoundRecord } from '../lib/rounds'
-import { CUTOFF_YEAR } from '../data/cutoffs'
-import { latestSetFor } from '../data/generated'
 import { toApiError } from '../features/contracts'
 
 export interface ActivityEntry {
@@ -503,7 +502,17 @@ const StateContext = createContext<AppState | null>(null)
 const DispatchContext = createContext<Dispatch<Action> | null>(null)
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, INITIAL_STATE)
+  const [state, dispatch] = useReducer(reducer, INITIAL_STATE, (initial) => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('counselflow-draft-v1') ?? 'null') as AppState | null
+      return saved && saved.profile && Array.isArray(saved.items) ? { ...initial, ...saved, busy: null, error: null } : initial
+    } catch {
+      return initial
+    }
+  })
+  useEffect(() => {
+    localStorage.setItem('counselflow-draft-v1', JSON.stringify(state))
+  }, [state])
   return (
     <StateContext.Provider value={state}>
       <DispatchContext.Provider value={dispatch}>{children}</DispatchContext.Provider>
@@ -539,12 +548,7 @@ export function useAppActions() {
   const generate = useCallback(async () => {
     dispatch({ type: 'BUSY', busy: 'generate' })
     try {
-      const set = latestSetFor(state.authorityId)
-      const response = await api.generateStrategy(state.profile, {
-        authority: state.authorityId,
-        year: set?.year ?? CUTOFF_YEAR,
-        round: set ? set.round : state.currentRound,
-      })
+      const response = await api.generateStrategy(state.profile, state.authorityId)
       dispatch({ type: 'GENERATED', response })
     } catch (cause) {
       dispatch({ type: 'FAILED', error: toApiError(cause) })
@@ -559,6 +563,7 @@ export function useAppActions() {
         state.items,
         state.resolutions,
         state.audit?.runId ?? 0,
+        state.authorityId,
       )
       dispatch({ type: 'AUDITED', audit })
     } catch (cause) {
@@ -575,6 +580,7 @@ export function useAppActions() {
         state.items,
         state.resolutions,
         state.audit,
+        state.authorityId,
       )
       dispatch({ type: 'LOCKED', lock: response.snapshot })
     } catch (cause) {
