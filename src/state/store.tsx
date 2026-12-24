@@ -47,7 +47,7 @@ export interface AppState {
   resolutions: Resolution[]
   activity: ActivityEntry[]
   lock: LockState | null
-  busy: null | 'generate' | 'audit' | 'lock'
+  busy: null | 'generate' | 'audit' | 'lock' | 'erase'
   auditStale: boolean
   error: ApiErrorEnvelope | null
   announcement: string
@@ -606,6 +606,17 @@ export function useAppActions() {
 
   const reset = useCallback(() => dispatch({ type: 'RESET' }), [dispatch])
 
+  const eraseWorkspace = useCallback(async () => {
+    if (!window.confirm('Erase this browser workspace and all its saved snapshots? This cannot be undone.')) return
+    dispatch({ type: 'BUSY', busy: 'erase' })
+    try {
+      await api.deleteWorkspace()
+      dispatch({ type: 'RESET' })
+    } catch (cause) {
+      dispatch({ type: 'FAILED', error: toApiError(cause) })
+    }
+  }, [dispatch])
+
   const setAuthority = useCallback(
     (authorityId: AuthorityId) => dispatch({ type: 'SET_AUTHORITY', authorityId }),
     [dispatch],
@@ -633,6 +644,7 @@ export function useAppActions() {
       moveItem,
       removeItem,
       reset,
+      eraseWorkspace,
     }),
     [
       goTo,
@@ -648,6 +660,7 @@ export function useAppActions() {
       moveItem,
       removeItem,
       reset,
+      eraseWorkspace,
     ],
   )
 }
