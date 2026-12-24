@@ -192,18 +192,18 @@ demo fix sequence converges to 0 critical / 0 warning / 1 info, then locks.
 
 ## Design system
 
-The active UI implements **CounselFlow Calm Scholar**, an admissions-dossier system built
-from deep navy, soft sky blue, warm paper and beige. It uses Libre Baskerville for display,
-IBM Plex Sans for body copy and IBM Plex Mono for ranks, fees, distance and revision data.
+The active candidate UI uses a dark editorial dossier: near-black surfaces, warm ivory
+type, restrained brass accents and fine rules. Libre Baskerville carries display text,
+IBM Plex Sans handles body copy, and IBM Plex Mono labels ranks, fees, distance and
+revision data. The five-section document index, ruled profile fields, strategy register
+and audit record remain the core information architecture.
 
-The complete specification is in [`design/CALM_SCHOLAR.md`](design/CALM_SCHOLAR.md). The
-active layer lives in [`src/styles/calm-scholar.css`](src/styles/calm-scholar.css) and is
-loaded after the legacy stylesheet, keeping the redesign isolated and reversible.
-
-The shell is a numbered five-section document index. Profile inputs sit in ruled sections,
-the strategy and locked list are registers, explanations appear as marginalia, and conflict
-decisions read as an audit record. The interface uses no gradients, shadows, glass, emoji,
-decorative icon library, soft cards, purple-black palette or decorative checkmark lists.
+[`src/styles/editorial-dark.css`](src/styles/editorial-dark.css) overrides the existing
+[`src/styles/calm-scholar.css`](src/styles/calm-scholar.css) layer without changing
+the candidate flow. The original light-system specification is retained in
+[`design/CALM_SCHOLAR.md`](design/CALM_SCHOLAR.md) for historical context.
+The dark palette also covers the standalone privacy and terms pages. The interface
+avoids decorative gradients, glass effects and icon-library chrome.
 
 ## Accessibility
 

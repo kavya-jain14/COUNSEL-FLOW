@@ -1,8 +1,8 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif;
-  color: #112a46;
-  background: #dcecf5;
+  color: #e9e2d5;
+  background: #111211;
 }
 
 * {
@@ -11,8 +11,8 @@
 
 body {
   margin: 0;
-  background: #dcecf5;
-  color: #112a46;
+  background: #111211;
+  color: #e9e2d5;
   line-height: 1.65;
 }
 
@@ -20,13 +20,13 @@ main {
   width: min(860px, calc(100% - 32px));
   margin: 28px auto;
   padding: clamp(28px, 6vw, 70px);
-  border: 1px solid #4f7894;
-  background: #fbfaf5;
+  border: 1px solid #8f918a;
+  background: #181919;
 }
 
 header {
   padding-bottom: 28px;
-  border-bottom: 2px solid #112a46;
+  border-bottom: 2px solid #e9e2d5;
 }
 
 h1,
@@ -55,12 +55,12 @@ h2 {
 }
 
 .folio {
-  color: #4f7894;
+  color: #8f918a;
 }
 
 .updated {
   margin-top: 20px;
-  color: #4f7894;
+  color: #8f918a;
 }
 
 section {
@@ -68,7 +68,7 @@ section {
   grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
   gap: 34px;
   padding: 28px 0;
-  border-bottom: 1px solid #4f7894;
+  border-bottom: 1px solid #8f918a;
 }
 
 p,
@@ -85,7 +85,7 @@ li + li {
 }
 
 a {
-  color: #112a46;
+  color: #e9e2d5;
   text-underline-offset: 3px;
 }
 
@@ -106,3 +106,6 @@ a {
     gap: 10px;
   }
 }
+
+a:hover { color: #f0d6af; }
+a:focus-visible { outline: 2px solid #d5bd99; outline-offset: 4px; }
