@@ -100,3 +100,13 @@ npm run dev
 Do not run `npm audit fix --force` during the hackathon. Capture one desktop landing
 screenshot, one strategy screenshot and one 375 px profile screenshot for the PR and demo
 deck.
+
+## 2026-12-25 workspace erasure checkpoint
+
+- Branch: `feat/workspace-erasure`, based on MERN PR #22; dependent until backend merges.
+- Adds token-scoped deletion of MongoDB audits and locked snapshots, plus a visible
+  browser action that clears the local draft and token only after server success.
+- A focused API test checks missing-token rejection, cross-workspace isolation,
+  deletion and idempotent retry. CI pending at this checkpoint.
+- Current Render API remains blocked on a database credential and Atlas allowlist.
+- Next: run `npm run check`, review deletion copy, and verify live data removal.
