@@ -70,6 +70,19 @@ Last updated: 2026-08-22
 - The cloud browser cannot open this workspace's localhost preview, so the final screenshot
   pass must be done on Kavya's Mac before presentation.
 
+## 2026-12-25 dark editorial checkpoint
+
+- Branch: `feat/editorial-dark-dossier`, PR #23. The near-black/ivory palette is
+  isolated in `src/styles/editorial-dark.css` and covers the candidate flow.
+- Standalone privacy and terms pages use the same dark scheme through
+  `public/legal.css`; the README now describes the active UI accurately.
+- Prior PR CI and Vercel preview were green. The latest README-only commit
+  still needs its CI run to complete before merge.
+- Desktop landing, profile and legal-page previews were visually inspected.
+  Mobile and keyboard checks remain release gates.
+- Next: check PR #23 CI, obtain one teammate approval, squash merge, and
+  recheck the combined MERN build before production deployment.
+
 ## Immediate commands
 
 ```bash
