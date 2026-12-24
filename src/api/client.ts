@@ -83,3 +83,16 @@ export async function lockStrategy(
     audit,
   }, authority))
 }
+
+export async function deleteWorkspace(): Promise<void> {
+  const token = localStorage.getItem(TOKEN_KEY)
+  if (token) {
+    const response = await fetch(`${API_BASE}/api/workspace`, {
+      method: 'DELETE',
+      headers: { 'X-Workspace-Token': token },
+    })
+    if (!response.ok) throw new Error('Could not erase the server workspace. Please retry.')
+  }
+  localStorage.removeItem(TOKEN_KEY)
+  localStorage.removeItem('counselflow-draft-v1')
+}
