@@ -14,6 +14,14 @@ The recommendation and conflict engine stays deterministic. Optional AI may turn
 facts into clearer explanations, but it never invents facts or silently changes the
 order.
 
+## Dataset status
+
+CounselFlow is a decision-support prototype. Its reference datasets span different
+admission cycles: the UPTAC specimen is a curated 2024 sample, while other authorities
+carry their own cycle labels. A generated list is a draft for review, not a current-cycle
+allotment prediction or a submission to a counselling authority. Verify current cutoffs,
+fees, eligibility and final order against the selected authority's official notices.
+
 ## Repository map
 
 | Path | Purpose | Owner |
