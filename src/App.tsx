@@ -31,7 +31,7 @@ function Screen({ step }: { step: Step }) {
 
 function Shell() {
   const state = useAppState()
-  const { goTo, lock } = useAppActions()
+  const { goTo, lock, eraseWorkspace } = useAppActions()
   const mainRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -155,6 +155,9 @@ function Shell() {
             Deterministic ordering
           </span>
           <span className="mono">{ENGINE_VERSION}</span>
+          <button type="button" className="text-link" disabled={Boolean(state.busy)} onClick={() => void eraseWorkspace()}>
+            Erase workspace data
+          </button>
         </div>
       </aside>
 
