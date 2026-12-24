@@ -155,9 +155,6 @@ function Shell() {
             Deterministic ordering
           </span>
           <span className="mono">{ENGINE_VERSION}</span>
-          <button type="button" className="text-link" disabled={Boolean(state.busy)} onClick={() => void eraseWorkspace()}>
-            Erase workspace data
-          </button>
         </div>
       </aside>
 
@@ -198,6 +195,12 @@ function Shell() {
             </Banner>
           )}
           <Screen step={state.step} />
+          <footer className="workspace-controls">
+            <span>Workspace data</span>
+            <button type="button" className="text-link" disabled={Boolean(state.busy)} onClick={() => void eraseWorkspace()}>
+              Erase saved data and start over
+            </button>
+          </footer>
         </main>
       </div>
 
