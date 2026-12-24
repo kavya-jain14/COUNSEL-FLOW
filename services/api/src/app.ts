@@ -77,7 +77,7 @@ export function createApp(snapshots: Collection<StoredSnapshot>, audits: Collect
     if (origin && req.header('Origin') === origin) {
       res.setHeader('Access-Control-Allow-Origin', origin)
       res.setHeader('Vary', 'Origin')
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Workspace-Token, X-Counselling-Authority')
       if (req.method === 'OPTIONS') return res.sendStatus(204)
     }
@@ -179,6 +179,15 @@ export function createApp(snapshots: Collection<StoredSnapshot>, audits: Collect
     if (!/^[0-9a-f-]{36}$/i.test(token)) return res.sendStatus(401)
     const stored = await snapshots.findOne({ snapshotId: req.params.id, tokenHash: tokenHash(token) })
     return stored ? res.json({ snapshot: stored.snapshot, profile: stored.profile, items: stored.items }) : res.sendStatus(404)
+  })
+
+  app.delete('/api/workspace', async (req, res) => {
+    const token = req.header('X-Workspace-Token') ?? ''
+    if (!/^[0-9a-f-]{36}$/i.test(token)) return res.sendStatus(401)
+    const hash = tokenHash(token)
+    await snapshots.deleteMany({ tokenHash: hash })
+    await audits.deleteOne({ tokenHash: hash })
+    return res.sendStatus(204)
   })
 
   app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

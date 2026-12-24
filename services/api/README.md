@@ -23,8 +23,10 @@ fakes. `npm run check` runs these tests and the frontend checks.
 - `POST /api/strategy/audit`
 - `POST /api/strategy/lock`
 - `GET /api/strategy/lock/:id` — requires the workspace token used to lock it.
+- `DELETE /api/workspace` — removes that token's saved audits and locked snapshots; idempotent.
 
 This MVP uses an anonymous random workspace token stored in browser localStorage.
 Possession of that token grants access to its snapshot; do not put real sensitive
-candidate information into a shared browser. Authentication and user-controlled data
-deletion remain required before broader public use.
+candidate information into a shared browser. Anonymous workspace deletion is available in the UI. A browser reset or lost token
+cannot recover or erase server records; authentication and a retention policy remain
+necessary before broader use with real sensitive candidate data.

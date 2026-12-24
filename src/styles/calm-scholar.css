@@ -2998,3 +2998,19 @@ html {
     flex: 1 1 100%;
   }
 }
+
+.workspace-controls {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+.workspace-controls .text-link { color: var(--text); }
+@media (max-width: 680px) {
+  .workspace-controls { flex-direction: column; align-items: flex-start; }
+}
