@@ -84,3 +84,14 @@ npm run dev
 Do not run `npm audit fix --force` during the hackathon. Capture one desktop landing
 screenshot, one strategy screenshot and one 375 px profile screenshot for the PR and demo
 deck.
+
+## 2026-12-24 reference-cycle copy checkpoint
+
+- Branch: `fix/reference-cycle-copy` from `main`, separate from MERN PR #22 and dark UI PR #23.
+- The global dossier reference no longer presents 2026 as the dataset cycle.
+- The UPTAC landing specimen is labelled as a historical 2024 sample and its copy
+  directs candidates to verify current official notices before filling preferences.
+- Ranking, audit, lock, and dataset contents are unchanged.
+- Verification: GitHub CI pending on this branch; production live flow remains blocked
+  on MongoDB Atlas access and backend deployment. PR review is required before merge.
+- Next commands after checkout: `npm ci`, `npm run typecheck`, `npm run build`.
