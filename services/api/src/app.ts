@@ -129,11 +129,16 @@ export function createApp(snapshots: Collection<StoredSnapshot>, audits: Collect
     }
     const token = req.header('X-Workspace-Token') ?? ''
     if (!/^[0-9a-f-]{36}$/i.test(token)) return res.status(401).json({ message: 'Workspace token required.' })
-    await audits.updateOne({ tokenHash: tokenHash(token) }, { $set: {
-      tokenHash: tokenHash(token), authority,
-      profileRevision: audit.profileRevision, listRevision: audit.listRevision,
-      runId: audit.runId, canLock: audit.canLock,
-    } }, { upsert: true })
+    const updated = await audits.updateOne(
+      { tokenHash: tokenHash(token), runId: input.previousRunId },
+      { $set: {
+        authority, profileRevision: audit.profileRevision, listRevision: audit.listRevision,
+        runId: audit.runId, canLock: audit.canLock,
+      } },
+    )
+    if (updated.matchedCount !== 1) {
+      return res.status(409).json({ message: 'This workspace has a newer audit. Refresh or regenerate before re-auditing.' })
+    }
     return res.json(auditStrategyResponseSchema.parse({ contractVersion: CONTRACT_VERSION, requestId: input.requestId, audit }))
   })
 
