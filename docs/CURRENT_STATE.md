@@ -9,6 +9,9 @@
 - Existing strategy and audit algorithms remain deterministic. Before lock the
   API checks each option against canonical generated facts and verifies its own
   latest audit record. The frontend draft resumes from localStorage on refresh.
+- Re-audit now compares the browser's previous run ID to the stored audit atomically;
+  a stale tab receives 409 instead of overwriting a newer audit. A regression case
+  exercises the rejected second request. CI is pending on this checkpoint.
 - `npm run check` covers frontend/backend typechecks, contract and API tests,
   and the production Vite build. See `services/api/README.md` for local setup.
 - A MongoDB connection and separate hosted frontend/API are still required.
