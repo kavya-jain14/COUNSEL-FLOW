@@ -12,8 +12,14 @@ function memoryCollections() {
   const auditRecords = new Map<string, StoredAudit>()
   const saved = new Map<string, StoredSnapshot>()
   const audits = {
-    updateOne: async (filter: { tokenHash: string }, update: { $set: StoredAudit }) => {
-      auditRecords.set(filter.tokenHash, update.$set)
+    updateOne: async (
+      filter: { tokenHash: string; runId?: number },
+      update: { $set: StoredAudit | Partial<StoredAudit> },
+    ) => {
+      const previous = auditRecords.get(filter.tokenHash)
+      if (filter.runId !== undefined && previous?.runId !== filter.runId) return { matchedCount: 0 }
+      auditRecords.set(filter.tokenHash, { ...previous, ...update.$set } as StoredAudit)
+      return { matchedCount: previous ? 1 : 0 }
     },
     findOne: async (filter: { tokenHash: string }) => auditRecords.get(filter.tokenHash) ?? null,
   } as unknown as Collection<StoredAudit>
@@ -58,6 +64,13 @@ test('generate, reject forged facts, re-audit, persist a lock, and restrict retr
   })
   assert.equal(audit.status, 200, JSON.stringify(audit.body))
   assert.equal(audit.body.audit.canLock, true)
+
+  const staleAudit = await request(app).post('/api/strategy/audit').set(headers).send({
+    ...base, listRevision: generated.body.listRevision, previousRunId: 1,
+    items: generated.body.items, resolutions: [],
+  })
+  assert.equal(staleAudit.status, 409)
+  assert.match(staleAudit.body.message, /newer audit/)
 
   const lockRequest = {
     ...base, listRevision: generated.body.listRevision, items: generated.body.items,
