@@ -1,21 +1,42 @@
 # Current state
 
+## 2026-12-27 production release
+
+- Public candidate app: https://counselflow-fawn.vercel.app/
+- Express API health: https://counselflow-api-cptl.onrender.com/api/health
+- Vercel production and Render service both deploy from `main` at the verified
+  integration commit `b43b460` before this documentation PR. API CORS allows the
+  exact public Vercel origin. MongoDB Atlas stores audits and locked snapshots.
+- Live browser smoke: sample candidate generated seven options and two warnings;
+  swap plus removal reduced the list to six; re-audit #2 cleared all findings;
+  lock saved a snapshot and a page refresh resumed the same locked dossier.
+- GitHub Actions combined checks passed on PRs #22 through #25. The release docs
+  PR should pass the same CI before merging. Historical notes below predate this
+  release; check this section first.
+- Privacy notice and workspace erasure are deployed. The API regression suite
+  covers token isolation, erasure, retry, and stale-audit rejection. The live
+  erasure control was not executed against the saved smoke-test dossier.
+- Known limit: source data are labelled historical reference cycles and must be
+  checked against current official notices before any real preference submission.
+  Render's free tier can cold start on the first request.
+
+
 ## December 2026 MERN integration checkpoint
 
 - React/Vite now calls a Node/Express API under `services/api` for generation,
   audit and lock. The API uses MongoDB for server audit records and locked snapshots.
 - Anonymous workspaces use random browser tokens. This is a training MVP; login,
-  recovery across devices and deletion need a later implementation.
+  and recovery across devices need a later implementation. Workspace erasure is implemented.
 - Existing strategy and audit algorithms remain deterministic. Before lock the
   API checks each option against canonical generated facts and verifies its own
   latest audit record. The frontend draft resumes from localStorage on refresh.
 - Re-audit now compares the browser's previous run ID to the stored audit atomically;
   a stale tab receives 409 instead of overwriting a newer audit. A regression case
-  exercises the rejected second request. CI is pending on this checkpoint.
+  exercises the rejected second request. CI passed after integration.
 - `npm run check` covers frontend/backend typechecks, contract and API tests,
   and the production Vite build. See `services/api/README.md` for local setup.
 - Atlas and the Render API are connected and `/api/health` returned `ok` on 2026-12-27.
-  The integrated public frontend and README live link still require verification.
+  The integrated public frontend and README live link were verified on 2026-12-27.
 - The rest of this document is the August 2026 hackathon checkpoint and may
   describe the historical mock-only integration.
 
