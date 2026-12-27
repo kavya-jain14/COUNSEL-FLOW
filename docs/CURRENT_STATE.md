@@ -14,8 +14,8 @@
   exercises the rejected second request. CI is pending on this checkpoint.
 - `npm run check` covers frontend/backend typechecks, contract and API tests,
   and the production Vite build. See `services/api/README.md` for local setup.
-- A MongoDB connection and separate hosted frontend/API are still required.
-  No deployment link exists yet; the README must carry it after verification.
+- Atlas and the Render API are connected and `/api/health` returned `ok` on 2026-12-27.
+  The integrated public frontend and README live link still require verification.
 - The rest of this document is the August 2026 hackathon checkpoint and may
   describe the historical mock-only integration.
 
@@ -88,6 +88,19 @@ Last updated: 2026-08-22
 - Responsive desktop/mobile rules are implemented at 900 px and 680 px.
 - The cloud browser cannot open this workspace's localhost preview, so the final screenshot
   pass must be done on Kavya's Mac before presentation.
+
+## 2026-12-25 dark editorial checkpoint
+
+- Branch: `feat/editorial-dark-dossier`, PR #23. The near-black/ivory palette is
+  isolated in `src/styles/editorial-dark.css` and covers the candidate flow.
+- Standalone privacy and terms pages use the same dark scheme through
+  `public/legal.css`; the README now describes the active UI accurately.
+- PR #23 CI and desktop Vercel preview passed. The combined MERN build must pass
+  on the merge branch before final integration.
+- Desktop landing, profile and legal-page previews were visually inspected.
+  Mobile and keyboard checks remain release gates.
+- Next: verify combined CI, merge with development history preserved, then
+  complete the integrated frontend deployment and mobile/keyboard checks.
 
 ## Immediate commands
 
