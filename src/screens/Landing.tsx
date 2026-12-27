@@ -26,12 +26,12 @@ export function Landing() {
       <section className="hero">
         <div className="hero__text">
           <span className="eyebrow">UPTAC · JoSAA · IPU preference strategy</span>
-          <p className="hero__folio mono">SAMPLE DOSSIER 01 · UPTAC · WORKING COPY</p>
+          <p className="hero__folio mono">SAMPLE DOSSIER 01 · UPTAC 2024 · WORKING COPY</p>
           <h1>A preference list you can defend under pressure.</h1>
           <p className="hero__lede">
             CounselFlow turns a candidate profile into an ordered college list, records the
             evidence behind every position, and audits the list against the candidate&apos;s own
-            priorities before it can be locked. The result is a fill-ready order with visible
+            priorities before it can be locked. The result is a reviewable draft order with visible
             evidence and required decisions.
           </p>
           <div className="hero__actions">
@@ -95,12 +95,13 @@ export function Landing() {
       <section className="sample-dossier" aria-labelledby="sample-title">
         <header className="sample-dossier__head">
           <div>
-            <span className="section-label">Live product specimen · UPTAC</span>
+            <span className="section-label">Illustrative register · UPTAC 2024</span>
             <h2 id="sample-title">Seven-option preference register</h2>
           </div>
           <p>
-            UPTAC sample profile: General category, UP domicile, placements weighted highest.
-            Every number below is carried into the explanation and audit.
+            Historical sample profile: General category, UP domicile, placements weighted highest.
+            This example is not a current-cycle allotment prediction; verify each option and fee
+            against official notices before filling preferences.
           </p>
         </header>
 
@@ -182,12 +183,12 @@ export function Landing() {
       </section>
 
       <footer className="document-foot">
-        <span>Reference datasets · verify final choices with the selected authority&apos;s official notices</span>
+        <span>Reference data spans different admission cycles · verify the selected authority&apos;s current notices</span>
         <span className="document-foot__links">
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms of use</a>
         </span>
-        <span className="mono">CF-MVP / 2026</span>
+        <span className="mono">CF-MVP / REFERENCE</span>
       </footer>
     </div>
   )

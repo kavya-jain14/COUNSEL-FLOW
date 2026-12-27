@@ -116,3 +116,12 @@ npm run dev
 Do not run `npm audit fix --force` during the hackathon. Capture one desktop landing
 screenshot, one strategy screenshot and one 375 px profile screenshot for the PR and demo
 deck.
+
+## 2026-12-27 reference-cycle copy checkpoint
+
+- The global dossier reference no longer presents 2026 as the dataset cycle.
+- The UPTAC landing specimen is labelled as a historical 2024 sample and directs
+  candidates to verify current official notices before filling preferences.
+- Ranking, audit, lock and dataset contents remain unchanged. PR #24 CI passed;
+  the combined MERN and dark UI branch must pass CI before merge.
+
