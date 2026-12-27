@@ -14,6 +14,19 @@ The recommendation and conflict engine stays deterministic. Optional AI may turn
 facts into clearer explanations, but it never invents facts or silently changes the
 order.
 
+## Live deployment
+
+- Candidate app: https://counselflow-fawn.vercel.app/
+- API health: https://counselflow-api-cptl.onrender.com/api/health
+- Source repository: https://github.com/kavya-jain14/COUNSEL-FLOW
+
+Open the candidate app, choose **Open sample candidate**, review the profile, then
+generate, audit and resolve conflicts before locking a strategy. The browser stores
+an anonymous workspace token; the Express API stores server audits and locked
+snapshots in MongoDB Atlas. **Erase saved data and start over** removes the
+workspace's server records and browser draft. The Render free service may take
+a short time to wake on its first request.
+
 ## Dataset status
 
 CounselFlow is a decision-support prototype. Its reference datasets span different
@@ -86,10 +99,8 @@ create a long-lived personal integration branch. The root Vite app is the shared
 integration lab: merge small features into it only after their contracts and golden
 scenario pass.
 
-The remote now has `main` at the reviewed frontend baseline, while
-`feature/gargi-profile-conflicts` remains the default until foundation PR #1 is merged.
-After that merge, make `main` the protected default. Never force-push or rewrite Gargi's
-historical branch.
+The current deployment tracks `main`. Preserve the repository's development history;
+do not force-push or rewrite another contributor's historical branch.
 
 Read the [`hackathon master blueprint`](docs/MVP_BLUEPRINT.md), the working agreement in
 [`docs/TEAM_WORKFLOW.md`](docs/TEAM_WORKFLOW.md), the architecture in
@@ -107,7 +118,7 @@ agent. It contains the locked scope, ownership, recovery checks and handoff form
 React + Vite + TypeScript. Covers the candidate side of the hackathon MVP:
 
 ```
-Build my profile → Profile summary → Mock strategy → Conflicts → Fix → Re-audit → Lock
+Build my profile → Profile summary → Generated strategy → Conflicts → Fix → Re-audit → Lock
 ```
 
 The candidate app calls the Express API; the local mock remains as a test and
