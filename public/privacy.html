@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
     <title>Privacy · CounselFlow</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,39 +18,48 @@
       <header>
         <span class="folio">CounselFlow · Candidate notice 01</span>
         <h1>Privacy notice</h1>
-        <p class="updated">Effective 22 August 2026</p>
+        <p class="updated">Updated 25 December 2026</p>
       </header>
 
       <section>
-        <h2>Current prototype</h2>
+        <h2>What the app processes</h2>
         <p>
-          Candidate inputs are processed in the browser for this demonstration. The current
-          prototype does not create an account, send profile data to a third party, or run
-          advertising analytics.
+          The profile includes rank, category, domicile, optional quotas, home city, branch order,
+          budget, distance and preference weights. CounselFlow sends it to its Express API to
+          generate and audit an ordered list. Do not enter names, phone numbers, passwords,
+          application credentials or payment details.
         </p>
       </section>
 
       <section>
-        <h2>Data retained</h2>
+        <h2>Where data stays</h2>
         <p>
-          Profile fields, strategy rows, audit decisions and the locked snapshot stay in the
-          active browser session. Refreshing or closing the page clears the working record.
+          This browser saves the working draft and an anonymous workspace token in local storage,
+          so a refresh can resume the flow. MongoDB Atlas stores the latest audit metadata for
+          that token. When you lock a list, Atlas also stores the profile, ordered options,
+          versioned snapshot and written override reasons. The API runs on Render and the
+          frontend runs on Vercel. Anyone with access to this browser's token may retrieve its
+          saved snapshot; avoid shared browsers for personal counselling facts.
         </p>
       </section>
 
       <section>
-        <h2>Cookies and tracking</h2>
+        <h2>External requests</h2>
         <p>
-          CounselFlow does not set tracking cookies in this prototype. Font files may be
-          requested from Google Fonts when the page loads.
+          The page may request font files from Google Fonts. Hosting and database providers
+          process the requests needed to deliver the app. CounselFlow does not use an
+          advertising analytics service in this prototype.
         </p>
       </section>
 
       <section>
-        <h2>Candidate control</h2>
+        <h2>Erase this workspace</h2>
         <p>
-          Do not enter names, phone numbers, application credentials or payment details. Use
-          only the counselling facts required to prepare a preference strategy.
+          Use “Erase saved data and start over” in the app to delete this token's saved audits
+          and locked snapshots from Atlas, then clear the browser draft and token. The action
+          cannot be undone. If the browser token is lost, this anonymous prototype has no
+          account-based recovery or deletion request flow. A retention schedule has not yet
+          been implemented; use sample data until that is available.
         </p>
       </section>
 

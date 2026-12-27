@@ -125,3 +125,10 @@ deck.
 - Ranking, audit, lock and dataset contents remain unchanged. PR #24 CI passed;
   the combined MERN and dark UI branch must pass CI before merge.
 
+## 2026-12-27 workspace erasure integration checkpoint
+
+- Token-scoped deletion removes stored audits and locked snapshots; the UI clears
+  its draft and token only after the API confirms success.
+- The API test covers missing token, cross-workspace isolation, deletion and retry.
+- Atlas and Render are connected. The combined app and live erasure flow still need
+  verification before public release.

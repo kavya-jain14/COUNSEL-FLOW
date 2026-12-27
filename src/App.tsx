@@ -31,7 +31,7 @@ function Screen({ step }: { step: Step }) {
 
 function Shell() {
   const state = useAppState()
-  const { goTo, lock } = useAppActions()
+  const { goTo, lock, eraseWorkspace } = useAppActions()
   const mainRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -195,6 +195,12 @@ function Shell() {
             </Banner>
           )}
           <Screen step={state.step} />
+          <footer className="workspace-controls">
+            <span>Workspace data</span>
+            <button type="button" className="text-link" disabled={Boolean(state.busy)} onClick={() => void eraseWorkspace()}>
+              Erase saved data and start over
+            </button>
+          </footer>
         </main>
       </div>
 
