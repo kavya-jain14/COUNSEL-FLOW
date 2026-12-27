@@ -9,10 +9,13 @@
 - Existing strategy and audit algorithms remain deterministic. Before lock the
   API checks each option against canonical generated facts and verifies its own
   latest audit record. The frontend draft resumes from localStorage on refresh.
+- Re-audit now compares the browser's previous run ID to the stored audit atomically;
+  a stale tab receives 409 instead of overwriting a newer audit. A regression case
+  exercises the rejected second request. CI is pending on this checkpoint.
 - `npm run check` covers frontend/backend typechecks, contract and API tests,
   and the production Vite build. See `services/api/README.md` for local setup.
-- A MongoDB connection and separate hosted frontend/API are still required.
-  No deployment link exists yet; the README must carry it after verification.
+- Atlas and the Render API are connected and `/api/health` returned `ok` on 2026-12-27.
+  The integrated public frontend and README live link still require verification.
 - The rest of this document is the August 2026 hackathon checkpoint and may
   describe the historical mock-only integration.
 
@@ -86,6 +89,19 @@ Last updated: 2026-08-22
 - The cloud browser cannot open this workspace's localhost preview, so the final screenshot
   pass must be done on Kavya's Mac before presentation.
 
+## 2026-12-25 dark editorial checkpoint
+
+- Branch: `feat/editorial-dark-dossier`, PR #23. The near-black/ivory palette is
+  isolated in `src/styles/editorial-dark.css` and covers the candidate flow.
+- Standalone privacy and terms pages use the same dark scheme through
+  `public/legal.css`; the README now describes the active UI accurately.
+- PR #23 CI and desktop Vercel preview passed. The combined MERN build must pass
+  on the merge branch before final integration.
+- Desktop landing, profile and legal-page previews were visually inspected.
+  Mobile and keyboard checks remain release gates.
+- Next: verify combined CI, merge with development history preserved, then
+  complete the integrated frontend deployment and mobile/keyboard checks.
+
 ## Immediate commands
 
 ```bash
@@ -101,12 +117,18 @@ Do not run `npm audit fix --force` during the hackathon. Capture one desktop lan
 screenshot, one strategy screenshot and one 375 px profile screenshot for the PR and demo
 deck.
 
-## 2026-12-25 workspace erasure checkpoint
+## 2026-12-27 reference-cycle copy checkpoint
 
-- Branch: `feat/workspace-erasure`, based on MERN PR #22; dependent until backend merges.
-- Adds token-scoped deletion of MongoDB audits and locked snapshots, plus a visible
-  browser action that clears the local draft and token only after server success.
-- A focused API test checks missing-token rejection, cross-workspace isolation,
-  deletion and idempotent retry. CI pending at this checkpoint.
-- Current Render API remains blocked on a database credential and Atlas allowlist.
-- Next: run `npm run check`, review deletion copy, and verify live data removal.
+- The global dossier reference no longer presents 2026 as the dataset cycle.
+- The UPTAC landing specimen is labelled as a historical 2024 sample and directs
+  candidates to verify current official notices before filling preferences.
+- Ranking, audit, lock and dataset contents remain unchanged. PR #24 CI passed;
+  the combined MERN and dark UI branch must pass CI before merge.
+
+## 2026-12-27 workspace erasure integration checkpoint
+
+- Token-scoped deletion removes stored audits and locked snapshots; the UI clears
+  its draft and token only after the API confirms success.
+- The API test covers missing token, cross-workspace isolation, deletion and retry.
+- Atlas and Render are connected. The combined app and live erasure flow still need
+  verification before public release.
