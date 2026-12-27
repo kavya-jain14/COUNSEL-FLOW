@@ -8,27 +8,37 @@
   ],
   "scripts": {
     "dev": "npm run contracts:build && vite",
-    "build": "npm run contracts:build && tsc -b && vite build",
-    "check": "npm run typecheck && npm run contracts:test && npm run build",
+    "dev:api": "npm run contracts:build && node --import tsx services/api/src/index.ts",
+    "start:api": "node --import tsx services/api/src/index.ts",
+    "api:typecheck": "tsc -p services/api/tsconfig.json",
+    "api:test": "npm run contracts:build && node --import tsx --test services/api/test/*.test.ts",
+    "build": "prisma generate && npm run contracts:build && tsc -b && vite build",
+    "check": "npm run typecheck && npm run api:typecheck && npm run contracts:test && npm run api:test && npm run build",
     "contracts:build": "tsc -p packages/contracts/tsconfig.json",
     "contracts:test": "npm run contracts:build && node --test packages/contracts/test/*.test.mjs",
     "contracts:typecheck": "tsc -p packages/contracts/tsconfig.json --noEmit",
     "preview": "vite preview",
-    "typecheck": "npm run contracts:build && tsc --noEmit"
+    "typecheck": "prisma generate && npm run contracts:build && tsc --noEmit"
   },
   "dependencies": {
     "@prisma/client": "^6.15.0",
+    "express": "^5.3.0",
+    "mongodb": "^8.0.0",
     "next": "^15.4.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@types/node": "^22.10.2",
+    "@types/supertest": "^7.2.1",
     "@vitejs/plugin-react": "^4.3.4",
     "prisma": "^6.15.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
     "vitest": "^2.1.8"

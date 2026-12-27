@@ -1,5 +1,24 @@
 # Current state
 
+## December 2026 MERN integration checkpoint
+
+- React/Vite now calls a Node/Express API under `services/api` for generation,
+  audit and lock. The API uses MongoDB for server audit records and locked snapshots.
+- Anonymous workspaces use random browser tokens. This is a training MVP; login,
+  recovery across devices and deletion need a later implementation.
+- Existing strategy and audit algorithms remain deterministic. Before lock the
+  API checks each option against canonical generated facts and verifies its own
+  latest audit record. The frontend draft resumes from localStorage on refresh.
+- Re-audit now compares the browser's previous run ID to the stored audit atomically;
+  a stale tab receives 409 instead of overwriting a newer audit. A regression case
+  exercises the rejected second request. CI is pending on this checkpoint.
+- `npm run check` covers frontend/backend typechecks, contract and API tests,
+  and the production Vite build. See `services/api/README.md` for local setup.
+- A MongoDB connection and separate hosted frontend/API are still required.
+  No deployment link exists yet; the README must carry it after verification.
+- The rest of this document is the August 2026 hackathon checkpoint and may
+  describe the historical mock-only integration.
+
 Last updated: 2026-08-22
 
 ## Repository
