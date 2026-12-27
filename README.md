@@ -32,10 +32,25 @@ contracts are frozen, instead of doing a risky mass move before the demo works.
 
 ## Start locally
 
+The current MERN integration runs the candidate UI with a separate Express/MongoDB API.
+Set `MONGODB_URI` (see `.env.example`) and start MongoDB before opening the app.
+
 ```bash
 npm ci
+npm run contracts:build
+npm run dev:api
+```
+
+In a second terminal:
+
+```bash
 npm run dev
 ```
+
+The Vite development server proxies `/api` to the Express process. For separate
+production origins, set `VITE_API_URL` at frontend build time and `FRONTEND_ORIGIN`
+on the API. The source includes an older Next.js/SQLite prototype under `src/app`
+and `prisma`; it is not the candidate app's active backend.
 
 Before opening a PR:
 
@@ -87,8 +102,9 @@ React + Vite + TypeScript. Covers the candidate side of the hackathon MVP:
 Build my profile → Profile summary → Mock strategy → Conflicts → Fix → Re-audit → Lock
 ```
 
-Everything runs against a **local mock** of the strategy API, so this half of the
-product is demo-complete without the backend.
+The candidate app calls the Express API; the local mock remains as a test and
+historical integration fixture. MongoDB persists locked snapshots and server audits.
+The active browser draft is saved locally so a refresh can resume it.
 
 ```bash
 npm ci
