@@ -40,10 +40,25 @@ contracts are frozen, instead of doing a risky mass move before the demo works.
 
 ## Start locally
 
+The current MERN integration runs the candidate UI with a separate Express/MongoDB API.
+Set `MONGODB_URI` (see `.env.example`) and start MongoDB before opening the app.
+
 ```bash
 npm ci
+npm run contracts:build
+npm run dev:api
+```
+
+In a second terminal:
+
+```bash
 npm run dev
 ```
+
+The Vite development server proxies `/api` to the Express process. For separate
+production origins, set `VITE_API_URL` at frontend build time and `FRONTEND_ORIGIN`
+on the API. The source includes an older Next.js/SQLite prototype under `src/app`
+and `prisma`; it is not the candidate app's active backend.
 
 Before opening a PR:
 
@@ -95,8 +110,9 @@ React + Vite + TypeScript. Covers the candidate side of the hackathon MVP:
 Build my profile → Profile summary → Mock strategy → Conflicts → Fix → Re-audit → Lock
 ```
 
-Everything runs against a **local mock** of the strategy API, so this half of the
-product is demo-complete without the backend.
+The candidate app calls the Express API; the local mock remains as a test and
+historical integration fixture. MongoDB persists locked snapshots and server audits.
+The active browser draft is saved locally so a refresh can resume it.
 
 ```bash
 npm ci
@@ -200,18 +216,18 @@ demo fix sequence converges to 0 critical / 0 warning / 1 info, then locks.
 
 ## Design system
 
-The active UI implements **CounselFlow Calm Scholar**, an admissions-dossier system built
-from deep navy, soft sky blue, warm paper and beige. It uses Libre Baskerville for display,
-IBM Plex Sans for body copy and IBM Plex Mono for ranks, fees, distance and revision data.
+The active candidate UI uses a dark editorial dossier: near-black surfaces, warm ivory
+type, restrained brass accents and fine rules. Libre Baskerville carries display text,
+IBM Plex Sans handles body copy, and IBM Plex Mono labels ranks, fees, distance and
+revision data. The five-section document index, ruled profile fields, strategy register
+and audit record remain the core information architecture.
 
-The complete specification is in [`design/CALM_SCHOLAR.md`](design/CALM_SCHOLAR.md). The
-active layer lives in [`src/styles/calm-scholar.css`](src/styles/calm-scholar.css) and is
-loaded after the legacy stylesheet, keeping the redesign isolated and reversible.
-
-The shell is a numbered five-section document index. Profile inputs sit in ruled sections,
-the strategy and locked list are registers, explanations appear as marginalia, and conflict
-decisions read as an audit record. The interface uses no gradients, shadows, glass, emoji,
-decorative icon library, soft cards, purple-black palette or decorative checkmark lists.
+[`src/styles/editorial-dark.css`](src/styles/editorial-dark.css) overrides the existing
+[`src/styles/calm-scholar.css`](src/styles/calm-scholar.css) layer without changing
+the candidate flow. The original light-system specification is retained in
+[`design/CALM_SCHOLAR.md`](design/CALM_SCHOLAR.md) for historical context.
+The dark palette also covers the standalone privacy and terms pages. The interface
+avoids decorative gradients, glass effects and icon-library chrome.
 
 ## Accessibility
 

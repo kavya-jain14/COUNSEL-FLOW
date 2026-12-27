@@ -1,5 +1,24 @@
 # Current state
 
+## December 2026 MERN integration checkpoint
+
+- React/Vite now calls a Node/Express API under `services/api` for generation,
+  audit and lock. The API uses MongoDB for server audit records and locked snapshots.
+- Anonymous workspaces use random browser tokens. This is a training MVP; login,
+  recovery across devices and deletion need a later implementation.
+- Existing strategy and audit algorithms remain deterministic. Before lock the
+  API checks each option against canonical generated facts and verifies its own
+  latest audit record. The frontend draft resumes from localStorage on refresh.
+- Re-audit now compares the browser's previous run ID to the stored audit atomically;
+  a stale tab receives 409 instead of overwriting a newer audit. A regression case
+  exercises the rejected second request. CI is pending on this checkpoint.
+- `npm run check` covers frontend/backend typechecks, contract and API tests,
+  and the production Vite build. See `services/api/README.md` for local setup.
+- Atlas and the Render API are connected and `/api/health` returned `ok` on 2026-12-27.
+  The integrated public frontend and README live link still require verification.
+- The rest of this document is the August 2026 hackathon checkpoint and may
+  describe the historical mock-only integration.
+
 Last updated: 2026-08-22
 
 ## Repository
@@ -70,6 +89,19 @@ Last updated: 2026-08-22
 - The cloud browser cannot open this workspace's localhost preview, so the final screenshot
   pass must be done on Kavya's Mac before presentation.
 
+## 2026-12-25 dark editorial checkpoint
+
+- Branch: `feat/editorial-dark-dossier`, PR #23. The near-black/ivory palette is
+  isolated in `src/styles/editorial-dark.css` and covers the candidate flow.
+- Standalone privacy and terms pages use the same dark scheme through
+  `public/legal.css`; the README now describes the active UI accurately.
+- PR #23 CI and desktop Vercel preview passed. The combined MERN build must pass
+  on the merge branch before final integration.
+- Desktop landing, profile and legal-page previews were visually inspected.
+  Mobile and keyboard checks remain release gates.
+- Next: verify combined CI, merge with development history preserved, then
+  complete the integrated frontend deployment and mobile/keyboard checks.
+
 ## Immediate commands
 
 ```bash
@@ -85,13 +117,11 @@ Do not run `npm audit fix --force` during the hackathon. Capture one desktop lan
 screenshot, one strategy screenshot and one 375 px profile screenshot for the PR and demo
 deck.
 
-## 2026-12-24 reference-cycle copy checkpoint
+## 2026-12-27 reference-cycle copy checkpoint
 
-- Branch: `fix/reference-cycle-copy` from `main`, separate from MERN PR #22 and dark UI PR #23.
 - The global dossier reference no longer presents 2026 as the dataset cycle.
-- The UPTAC landing specimen is labelled as a historical 2024 sample and its copy
-  directs candidates to verify current official notices before filling preferences.
-- Ranking, audit, lock, and dataset contents are unchanged.
-- Verification: GitHub CI pending on this branch; production live flow remains blocked
-  on MongoDB Atlas access and backend deployment. PR review is required before merge.
-- Next commands after checkout: `npm ci`, `npm run typecheck`, `npm run build`.
+- The UPTAC landing specimen is labelled as a historical 2024 sample and directs
+  candidates to verify current official notices before filling preferences.
+- Ranking, audit, lock and dataset contents remain unchanged. PR #24 CI passed;
+  the combined MERN and dark UI branch must pass CI before merge.
+
